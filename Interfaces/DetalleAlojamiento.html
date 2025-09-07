@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finca Hotel Villa Lucia - Hostify</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --primary-green: #28a745;
+            --hover-green: #218838;
+            --text-light: #f8f9fa;
+            --text-dark: #343a40;
+        }
+
+        body {
+            background-color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('https://images.unsplash.com/photo-1502252430442-aac78f397426?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            filter: blur(10px);
+            z-index: -1;
+        }
+
+        /* Estilos consistentes */
+        .navbar { background-color: transparent !important; }
+        .navbar-brand img { height: 50px; }
+        .navbar-nav .nav-link, .nav-actions a, .nav-actions .profile-icon {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+        .profile-icon { font-size: 1.8rem; }
+        .dropdown-menu .dropdown-item { color: var(--text-dark) !important; }
+
+        /* Contenido de la página */
+        .main-content {
+            color: var(--text-light);
+        }
+        .main-content h1, .main-content h2, .main-content h3 {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Galería de Fotos */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 200px 200px;
+            gap: 10px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .photo-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .photo-gallery .main-photo {
+            grid-row: 1 / 3;
+            grid-column: 1 / 2;
+        }
+
+        /* Estilo Glass para secciones */
+        .glass-container {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        hr { border-top: 1px solid rgba(255, 255, 255, 0.3); }
+
+        /* Panel de Reservas */
+        .booking-panel .form-control {
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-light);
+        }
+        .booking-panel .form-control:focus {
+            background-color: rgba(0, 0, 0, 0.3);
+            box-shadow: none;
+            color: var(--text-light);
+        }
+        .btn-reserve {
+            background-color: var(--primary-green);
+            color: white;
+            width: 100%;
+            padding: 0.75rem;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+
+        /* Calendario de Disponibilidad (Visual) */
+        .calendar { width: 100%; text-align: center; }
+        .calendar th, .calendar td { padding: 0.5rem; }
+        .calendar .day-unavailable { text-decoration: line-through; color: rgba(255,255,255,0.4); }
+        .calendar .day-today { font-weight: bold; border: 1px solid var(--primary-green); border-radius: 50%; }
+
+        /* Comentarios */
+        .review-card {
+            display: flex;
+            gap: 1rem;
+        }
+        .review-card img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        /* Mapa */
+        #map {
+            height: 400px;
+            width: 100%;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+</nav>
+
+<main class="container my-5 main-content">
+
+    <h1>Finca Hotel Villa Lucia</h1>
+    <p class="lead"><i class="bi bi-star-fill text-warning"></i> 5.0 (25 reseñas) <span class="mx-2">·</span> <a href="#location" class="text-white">Barcelona, Quindío, Colombia</a></p>
+
+    <section class="photo-gallery my-4">
+        <img src="https://finca-villa-lucia.hotelesejecafetero.net/data/Images/OriginalPhoto/4032/403214/403214619/image-armenia-quindio-finca-hotel-villa-lucia-7.JPEG" alt="Foto principal" class="main-photo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5uWnaI-SZLiCBwNt9WE6CtiLR158Ki1n-ww&s" alt="Foto 2">
+        <img src="https://finca-villa-lucia.hotelesdelquindio.com/data/Images/OriginalPhoto/5101/510131/510131535/image-armenia-quindio-finca-hotel-villa-lucia-9.JPEG" alt="Foto 3">
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/197747052.jpg?k=bf48ccf7ef3948500de88b5c96452c49adc23957bf72fd8fe69991be4f5a73d1&o=&hp=1" alt="Foto 4">
+        <img src="https://finca-villa-lucia-armenia.hotels-armenia-co.com/data/Images/OriginalPhoto/2664/266479/266479961/image-armenia-quindio-finca-hotel-villa-lucia-18.JPEG" alt="Foto 5">
+    </section>
+
+    <section class="my-5">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <h3>Alojamiento entero. Anfitrión: Mary Ramirez</h3>
+                <p>4 huéspedes · 2 habitaciones · 2 camas · 1 baño</p>
+                <hr>
+                <p>Disfruta de la belleza del Eje Cafetero en esta espectacular finca. Con piscina privada, zonas verdes y una vista increíble, es el lugar perfecto para relajarse y conectar con la naturaleza.</p>
+                <hr>
+                <h2 class="mt-4">Disponibilidad</h2>
+                <div class="glass-container mt-3">
+                    <table class="calendar">
+                        <thead>
+                        <tr><th colspan="7">Agosto 2025</th></tr>
+                        <tr><th>Do</th><th>Lu</th><th>Ma</th><th>Mi</th><th>Ju</th><th>Vi</th><th>Sá</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td class="day-unavailable">27</td><td class="day-unavailable">28</td><td class="day-unavailable">29</td><td class="day-unavailable">30</td><td class="day-unavailable">31</td><td>1</td><td>2</td>
+                        </tr>
+                        <tr>
+                            <td>3</td><td>4</td><td class="day-unavailable">5</td><td class="day-unavailable">6</td><td>7</td><td>8</td><td>9</td>
+                        </tr>
+                        <tr>
+                            <td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td>
+                        </tr>
+                        <tr>
+                            <td class="day-unavailable">17</td><td class="day-unavailable">18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td>
+                        </tr>
+                        <tr>
+                            <td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td class="day-today">30</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="sticky-top" style="top: 2rem;">
+                    <div class="glass-container booking-panel">
+                        <h3><span class="fw-bold">200.000 COP</span> / noche</h3>
+                        <hr>
+                        <div class="row g-2">
+                            <div class="col-6"><label class="form-label">Check-in</label><input type="date" class="form-control"></div>
+                            <div class="col-6"><label class="form-label">Check-out</label><input type="date" class="form-control"></div>
+                            <div class="col-12"><label class="form-label">Huéspedes</label><select class="form-select form-control"><option selected>1 huésped</option><option>2 huéspedes</option><option>3 huéspedes</option><option>4 huéspedes</option></select></div>
+                        </div>
+                        <a href="PaneldePago.html" button class="btn btn-reserve mt-3">Reservar</abutton> </a>
+                        <p class="text-center small mt-2">No se te cobrará nada aún</p>
+                        <hr>
+                        <div class="d-flex justify-content-between"><span>60.000 COP x 1 noches</span><span>60.000 COP</span></div>
+                        <div class="d-flex justify-content-between"><span>Tarifa de servicio</span><span>20.000 COP</span></div>
+                        <hr>
+                        <div class="d-flex justify-content-between fw-bold h5"><span>Total</span><span>80.000 COP</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="my-4">
+    <section id="location" class="my-5">
+        <h2>Ubicación</h2>
+        <p>Barcelona, Quindío, Colombia</p>
+        <div class="glass-container mt-3 p-2">
+            <iframe id="map" src="https://maps.google.com/maps?q=barcelona%20quindio&t=&z=13&ie=UTF8&iwloc=&output=embed" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <hr class="my-4">
+    <section class="my-5">
+        <h2><i class="bi bi-star-fill text-warning"></i> 5.0 (25 reseñas)</h2>
+        <div class="mt-4 row g-5">
+            <div class="col-md-6">
+                <div class="review-card">
+                    <img src="https://randomuser.me/api/portraits/women/11.jpg" alt="Usuario">
+                    <div>
+                        <strong>Ana María</strong><p class="text-white-50 small">Julio 2025</p>
+                        <p>¡Un lugar increíble! La atención de Mary fue excelente y la finca es aún más bonita que en las fotos. Volveremos sin duda.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="review-card">
+                    <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Usuario">
+                    <div>
+                        <strong>Carlos Pérez</strong><p class="text-white-50 small">Junio 2025</p>
+                        <p>Perfecto para un fin de semana de descanso. Todo muy limpio, organizado y la piscina es genial. 100% recomendado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

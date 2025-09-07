@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Anfitrión - Hostify</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --primary-green: #28a745;
+            --star-yellow: #FFC107;
+            --text-light: #f8f9fa;
+            --text-dark: #343a40;
+        }
+
+        body {
+            background-color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('https://images.unsplash.com/photo-1502252430442-aac78f397426?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            filter: blur(10px);
+            z-index: -1;
+        }
+
+        /* Solución definitiva para texto negro en dropdowns */
+        .dropdown-menu .dropdown-item {
+            color: #000000 !important;
+            background-color: transparent;
+        }
+        .dropdown-menu .dropdown-item:hover {
+            color: #000000 !important;
+            background-color: #f0f0f0;
+        }
+
+        .navbar { background-color: transparent !important; }
+        .navbar-brand img { height: 50px; }
+        .navbar-nav .nav-link, .nav-actions a, .nav-actions .profile-icon {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+        .profile-icon { font-size: 1.8rem; }
+        .dropdown-menu { border-radius: 1rem; }
+
+        .host-panel-container {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            color: var(--text-light);
+        }
+
+        .nav-tabs { border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+        .nav-tabs .nav-link {
+            background-color: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+        .nav-tabs .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-bottom: 2px solid var(--primary-green);
+        }
+
+        .alojamiento-card {
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+        .alojamiento-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .form-control, .form-select {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        .form-control::placeholder { color: rgba(255, 255, 255, 0.7); }
+        .form-select { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); }
+
+        .stat-card {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stat-card .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        .star-rating {
+            color: var(--star-yellow);
+            font-size: 1.2rem;
+            display: inline-flex;
+            align-items: center;
+        }
+        .stat-card .star-rating { font-size: 1.8rem; }
+
+        .metric-item-card {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+</nav>
+
+<main class="container my-5">
+    <div class="host-panel-container">
+        <h1 class="mb-4">Panel de Anfitrión</h1>
+
+        <ul class="nav nav-tabs" id="hostTab" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" id="alojamientos-tab" data-bs-toggle="tab" data-bs-target="#alojamientos" type="button" role="tab">Mis Alojamientos</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="reservas-tab" data-bs-toggle="tab" data-bs-target="#reservas" type="button" role="tab">Reservas</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="metricas-tab" data-bs-toggle="tab" data-bs-target="#metricas" type="button" role="tab">Métricas y Comentarios</button></li>
+        </ul>
+
+        <div class="tab-content p-3" id="hostTabContent">
+
+            <div class="tab-pane fade show active" id="alojamientos" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3>Tus Propiedades</h3>
+                    <a href="crearAlojamiento.html" class="btn btn-success"><i class="bi bi-plus-circle me-2"></i>Crear Nuevo Alojamiento</a>
+                </div>
+                <div class="vstack gap-3">
+                    <div class="alojamiento-card d-flex align-items-center p-3">
+                        <img src="https://finca-villa-lucia.hotelesejecafetero.net/data/Images/OriginalPhoto/4032/403214/403214619/image-armenia-quindio-finca-hotel-villa-lucia-7.JPEG" alt="Finca Hotel">
+                        <div class="ms-3 flex-grow-1"><h5 class="mb-1">Finca Hotel Villa Lucia</h5><span class="badge bg-success">Publicado</span></div>
+                        <div class="ms-3"><button class="btn btn-outline-light btn-sm">Editar</button><button class="btn btn-outline-danger btn-sm" disabled>Eliminar</button></div>
+                    </div>
+                    <div class="alojamiento-card d-flex align-items-center p-3">
+                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/79/80/ec/caption.jpg?w=1200&h=-1&s=1" alt="Casa de Lujo">
+                        <div class="ms-3 flex-grow-1"><h5 class="mb-1">Casa de Lujo, Calarcá</h5><span class="badge bg-secondary">Oculto</span></div>
+                        <div class="ms-3"><button class="btn btn-outline-light btn-sm">Editar</button><button class="btn btn-outline-danger btn-sm">Eliminar</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="reservas" role="tabpanel">
+                <h3 class="mb-4">Gestionar Reservas</h3>
+                <div class="row g-3 mb-4 align-items-end">
+                    <div class="col-md-4"><label class="form-label">Filtrar por alojamiento</label><select class="form-select"><option selected>Todos</option></select></div>
+                    <div class="col-md-3"><label class="form-label">Desde</label><input type="date" class="form-control"></div>
+                    <div class="col-md-3"><label class="form-label">Hasta</label><input type="date" class="form-control"></div>
+                    <div class="col-md-2"><button class="btn btn-primary w-100">Filtrar</button></div>
+                </div>
+                <div class="vstack gap-3">
+                    <div class="alojamiento-card p-3">
+                        <h6>Reserva en: Casa de Lujo, Calarcá</h6>
+                        <p class="mb-1 small text-white-50">Huésped: Carlos Pérez | Fechas: 20 Sep - 21 Sep, 2025</p>
+                        <span class="badge bg-info">Próxima</span>
+                    </div>
+                    <div class="alojamiento-card p-3">
+                        <h6>Reserva en: Finca Hotel Villa Lucia</h6>
+                        <p class="mb-1 small text-white-50">Huésped: Luisa Fernandez | Fechas: 01 Ago - 04 Ago, 2025</p>
+                        <span class="badge bg-success">Completada</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="metricas" role="tabpanel">
+                <h3 class="mb-4">Rendimiento y Comentarios</h3>
+                <div class="row g-3 mb-4 align-items-end">
+                    <div class="col-md-5"><label class="form-label">Ver métricas de:</label><select class="form-select"><option selected>General</option></select></div>
+                    <div class="col-md-3"><label class="form-label">Desde</label><input type="date" class="form-control"></div>
+                    <div class="col-md-3"><label class="form-label">Hasta</label><input type="date" class="form-control"></div>
+                    <div class="col-md-1"><button class="btn btn-primary w-100">Ver</button></div>
+                </div>
+
+                <div class="row g-4 text-center mb-5">
+                    <div class="col-md-6"><div class="stat-card"><span>Total de Reservas</span><div class="stat-value">42</div></div></div>
+                    <div class="col-md-6"><div class="stat-card"><span>Calificación Promedio</span><div class="stat-value star-rating"><i class="bi bi-star-half"></i><span class="ms-2 text-white">4.9</span></div></div></div>
+                </div>
+
+                <h4 class="mb-3">Desglose por Alojamiento</h4>
+                <div class="vstack gap-3">
+                    <div class="metric-item-card d-flex flex-wrap justify-content-between align-items-center">
+                        <h6 class="mb-0 me-3">Finca Hotel Villa Lucia</h6>
+                        <div class="text-center mx-3"><small class="text-white-50">Reservas</small><div class="fs-5 fw-bold">25</div></div>
+                        <div class="text-center mx-3"><small class="text-white-50">Calificación</small><div class="star-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span class="ms-2 text-white-50">5.0</span></div></div>
+                    </div>
+                    <div class="metric-item-card d-flex flex-wrap justify-content-between align-items-center">
+                        <h6 class="mb-0 me-3">Casa de Lujo, Calarcá</h6>
+                        <div class="text-center mx-3"><small class="text-white-50">Reservas</small><div class="fs-5 fw-bold">17</div></div>
+                        <div class="text-center mx-3"><small class="text-white-50">Calificación</small><div class="star-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><span class="ms-2 text-white-50">4.8</span></div></div>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <h4 class="mb-3">Comentarios Recientes</h4>
+                <div class="vstack gap-4">
+                    <div class="alojamiento-card p-3">
+                        <p class="small text-white-50 mb-1">Comentario de <strong>Ana María</strong> en <strong>Finca Hotel Villa Lucia</strong></p>
+                        <p class="fst-italic">"¡Un lugar increíble! La atención fue excelente. Volveremos sin duda."</p>
+                        <div class="d-flex gap-2"><input type="text" class="form-control form-control-sm" placeholder="Escribe tu respuesta..."><button class="btn btn-light btn-sm flex-shrink-0">Responder</button></div>
+                    </div>
+                    <div class="alojamiento-card p-3">
+                        <p class="small text-white-50 mb-1">Comentario de <strong>Carlos Pérez</strong> en <strong>Casa de Lujo, Calarcá</strong></p>
+                        <p class="fst-italic">"Perfecto para un fin de semana de descanso. 100% recomendado."</p>
+                        <div class="p-2 mt-2 rounded" style="background-color: rgba(255,255,255,0.1);"><p class="small mb-1"><strong>Tu respuesta:</strong></p><p class="small mb-0 fst-italic text-white-50">"¡Gracias Carlos! Nos alegra que hayas disfrutado tu estancia. ¡Vuelve pronto!"</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

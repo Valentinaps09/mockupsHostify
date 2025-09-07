@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostify - Alojamientos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --primary-green: #28a745;
+            --hover-green: #218838;
+            --text-light: #f8f9fa;
+            --text-dark: #343a40;
+        }
+
+        body {
+            background-color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            background-image: url('https://images.unsplash.com/photo-1502252430442-aac78f397426?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            filter: blur(10px);
+            z-index: -1;
+        }
+
+        .navbar {
+            background-color: transparent !important;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .navbar-brand img {
+            height: 50px;
+        }
+        .navbar-nav .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+        .navbar-nav .nav-link.active-link {
+            border-bottom: 2px solid var(--text-light);
+        }
+        .nav-actions a, .nav-actions .profile-icon {
+            color: var(--text-light);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .profile-icon {
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        .dropdown-menu {
+            border-radius: 1rem;
+        }
+        .dropdown-menu .dropdown-item {
+            color: var(--text-dark) !important;
+        }
+        .dropdown-menu .dropdown-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        .search-container {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 80px;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            color: var(--text-light);
+        }
+        .search-bar-item {
+            cursor: pointer;
+        }
+        .search-input-field {
+            border: none;
+            width: 100%;
+            background-color: transparent;
+            color: var(--text-light);
+        }
+        .search-input-field::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .search-input-field:focus {
+            outline: none;
+        }
+        .search-button {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+        .vr {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        h2 {
+            color: var(--text-light);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .card-hotel {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            color: var(--text-light);
+            height: 100%;
+        }
+        .card-img-container {
+            position: relative;
+            padding-top: 75%;
+        }
+        .card-img-top-custom {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .card-body-custom {
+            padding: 1rem;
+        }
+        .card-title-custom {
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: transparent !important;
+            color: rgba(255, 255, 255, 0.8) !important;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Estilos para los Popovers (ventanas emergentes) */
+        .popover-glass {
+            background-color: rgba(40, 40, 40, 0.8) !important;
+            backdrop-filter: blur(15px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            border-radius: 1rem !important;
+        }
+        .popover-glass .popover-header {
+            background-color: transparent;
+            color: var(--text-light);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .popover-glass .popover-body { color: var(--text-light); }
+        .popover-arrow::after, .popover-arrow::before { border-top-color: rgba(40, 40, 40, 0.8) !important; }
+        .calendar-popover { --bs-popover-max-width: 320px; }
+        .calendar { width: 100%; text-align: center; }
+        .calendar th, .calendar td { padding: 0.3rem; }
+        .calendar td:hover { background-color: rgba(255,255,255,0.2); border-radius: 50%; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="../images/logoHostify.png" alt="Logo Hostify">
+        </a>
+        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link active-link" aria-current="page" href="#">Alojamientos</a>
+                </li>
+            </ul>
+        </div>
+        <div class="d-flex align-items-center ms-auto nav-actions">
+            <a href="#" class="me-4 d-none d-lg-block">Conviértete en anfitrión</a>
+            <div class="dropdown">
+                <i class="bi bi-person-circle profile-icon" data-bs-toggle="dropdown" aria-expanded="false"></i>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="MisReservas.html">Mis reservas</a></li>
+                    <li><a class="dropdown-item" href="ConfiguracionPerfilUsuario.html">Configuración de perfil</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#">Cerrar sesión</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-11">
+            <div class="search-container">
+                <div class="d-flex align-items-center">
+                    <div style="width: 35%;">
+                        <small>Dónde</small>
+                        <input type="text" class="search-input-field" placeholder="Explora destinos">
+                    </div>
+                    <div class="vr mx-3"></div>
+                    <div class="search-bar-item" style="width: 15%;" data-bs-toggle="popover" data-bs-custom-class="popover-glass calendar-popover" data-bs-title="Selecciona tu fecha de llegada" data-bs-content-id="#calendar-popover-content" tabindex="0">
+                        <small>Check-in</small>
+                        <div>Agrega fechas</div>
+                    </div>
+                    <div class="vr mx-3"></div>
+                    <div class="search-bar-item" style="width: 15%;" data-bs-toggle="popover" data-bs-custom-class="popover-glass calendar-popover" data-bs-title="Selecciona tu fecha de salida" data-bs-content-id="#calendar-popover-content" tabindex="0">
+                        <small>Check-out</small>
+                        <div>Agrega fechas</div>
+                    </div>
+                    <div class="vr mx-3"></div>
+                    <div class="search-bar-item" style="width: 12%;" data-bs-toggle="popover" data-bs-custom-class="popover-glass" data-bs-title="¿Cuántas personas?" data-bs-content-id="#guests-popover-content" tabindex="0">
+                        <small>Quién</small>
+                        <div>¿Cuántos?</div>
+                    </div>
+                    <div class="vr mx-3"></div>
+                    <div style="width: 13%;">
+                        <small>Precio</small>
+                        <input type="text" class="search-input-field" placeholder="Máx. COP">
+                    </div>
+                    <div class="flex-grow-1 text-end">
+                        <button class="btn search-button rounded-circle p-2 d-inline-flex align-items-center justify-content-center">
+                            <i class="bi bi-search text-white fs-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <h2 class="mb-4">Disponibles este fin de semana en el Eje Cafetero</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col">
+            <a href="DetalleAlojamiento.html" class="text-decoration-none">
+                <div class="card card-hotel">
+                    <div class="card-img-container">
+                        <img src="https://finca-villa-lucia.hotelesejecafetero.net/data/Images/OriginalPhoto/4032/403214/403214619/image-armenia-quindio-finca-hotel-villa-lucia-7.JPEG" class="card-img-top-custom" alt="Habitación de hotel">
+                    </div>
+                    <div class="card-body-custom">
+                        <h5 class="card-title-custom">Finca Hotel Villa Lucia, Barcelona</h5>
+                        <p class="card-text-price">200.000 COP por 2 noches</p>
+                        <p class="card-text-rating">★ 5.0 (25)</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col">
+            <a href="#" class="text-decoration-none">
+                <div class="card card-hotel">
+                    <div class="card-img-container">
+                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/79/80/ec/caption.jpg?w=1200&h=-1&s=1" class="card-img-top-custom" alt="Cabaña en el Quindío">
+                    </div>
+                    <div class="card-body-custom">
+                        <h5 class="card-title-custom">Casa de Lujo, Calarcá</h5>
+                        <p class="card-text-price">750.000 COP por 1 noche</p>
+                        <p class="card-text-rating">★ 4.8 (18)</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col">
+            <a href="#" class="text-decoration-none">
+                <div class="card card-hotel">
+                    <div class="card-img-container">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfO-GEj2ZJJ45uH2Sl262aV0HkYhGNMYPMcQ&s" class="card-img-top-custom" alt="Suite de lujo en el centro">
+                    </div>
+                    <div class="card-body-custom">
+                        <h5 class="card-title-custom">La Hacienda, Medellín</h5>
+                        <p class="card-text-price">580.000 COP por 3 noches</p>
+                        <p class="card-text-rating">★ 4.9 (42)</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col">
+            <a href="#" class="text-decoration-none">
+                <div class="card card-hotel">
+                    <div class="card-img-container">
+                        <img src="https://carrera-19-calle-19-edificio-atlantis-apto.hotelesejecafetero.net/data/Images/OriginalPhoto/7662/766276/766276087/image-armenia-quindio-carrera-19-calle-19-edificio-atlantis-apto-1004-15.JPEG" class="card-img-top-custom" alt="Apartamento moderno en Armenia">
+                    </div>
+                    <div class="card-body-custom">
+                        <h5 class="card-title-custom">Apartamento con vista, Armenia</h5>
+                        <p class="card-text-price">480.000 COP por 1 noche</p>
+                        <p class="card-text-rating">★ 4.7 (10)</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer class="py-5 mt-5">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2025 Hostify. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<div class="d-none">
+    <div id="calendar-popover-content">
+        <table class="calendar">
+            <thead><tr><th colspan="7">Septiembre 2025</th></tr><tr><th>Do</th><th>Lu</th><th>Ma</th><th>Mi</th><th>Ju</th><th>Vi</th><th>Sá</th></tr></thead>
+            <tbody><tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr><tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr><tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr><tr><td>28</td><td>29</td><td>30</td><td></td><td></td><td></td><td></td></tr></tbody>
+        </table>
+    </div>
+    <div id="guests-popover-content">
+        <div class="mb-2">
+            <label for="guests-input" class="form-label">Número de personas</label>
+            <input type="number" class="form-control" id="guests-input" value="2" min="1">
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
+    const popoverList = [...popoverTriggerList].map(popoverTriggerEl => {
+        return new bootstrap.Popover(popoverTriggerEl, {
+            html: true,
+            content: function () {
+                const contentId = popoverTriggerEl.getAttribute('data-bs-content-id');
+                return document.querySelector(contentId).innerHTML;
+            },
+            sanitize: false,
+        });
+    });
+
+    document.addEventListener('click', function (e) {
+        popoverTriggerList.forEach(function (popoverTriggerEl) {
+            let popover = bootstrap.Popover.getInstance(popoverTriggerEl);
+            if (popover && popover.tip) {
+                if (!popoverTriggerEl.contains(e.target) && !popover.tip.contains(e.target)) {
+                    popover.hide();
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
